@@ -82,28 +82,65 @@
       '<p class="okno-opis">Napisz, co się dzieje na osiedlu. Sprawdzimy i opiszemy.</p>' +
       '<label for="z-temat">Temat</label><input id="z-temat" name="temat" maxlength="200" required>' +
       '<input name="www" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
-      '<label for="z-opis">Opis</label><textarea id="z-opis" name="opis" rows="6" required></textarea>' +
+      '<label for="z-opis">Opis</label><textarea id="z-opis" name="opis" rows="5" required></textarea>' +
+      (GOOGLE ? '<span class="z-etykieta">Zdjęcia (opcjonalnie, do 5)</span>' +
+        '<div class="z-zdjecia"><input id="z-pliki" type="file" accept="image/*" multiple class="ukryty">' +
+        '<label class="z-dodaj" for="z-pliki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dodaj zdjęcia</label></div>' : '') +
       '<p class="okno-komunikat" role="status" aria-live="polite"></p>' +
       '<div class="okno-przyciski"><button type="button" class="przycisk-obrys" data-zamknij>Anuluj</button>' +
       '<button type="submit" class="przycisk-pelny">Wyślij</button></div></form>';
     document.body.appendChild(dlg);
     var forma = dlg.querySelector('form'), kom = dlg.querySelector('.okno-komunikat'), wyslij = dlg.querySelector('[type=submit]');
-    function pokazKomunikat(t, blad) { kom.textContent = t; kom.className = 'okno-komunikat' + (blad ? ' blad' : ' sukces'); }
+    var zdjecia = [], MAKS = 5;
+    var pole = dlg.querySelector('#z-pliki'), pojemnik = dlg.querySelector('.z-zdjecia');
+    function rysujZdjecia() {
+      [].forEach.call(pojemnik.querySelectorAll('.z-miniatura'), function (el) { el.remove(); });
+      zdjecia.forEach(function (z, i) {
+        var d = document.createElement('div'); d.className = 'z-miniatura';
+        d.innerHTML = '<img alt=""><button type="button" aria-label="Usuń zdjęcie ' + (i + 1) + '">×</button>';
+        d.querySelector('img').src = z.podglad;
+        d.querySelector('button').addEventListener('click', function () { zdjecia.splice(i, 1); rysujZdjecia(); });
+        pojemnik.insertBefore(d, pojemnik.querySelector('.z-dodaj'));
+      });
+      pojemnik.querySelector('.z-dodaj').hidden = zdjecia.length >= MAKS;
+    }
+    // Zmniejsza zdjęcie do 1600 px i zapisuje jako JPEG – szybciej się wysyła
+    function zmniejsz(plik) {
+      return createImageBitmap(plik, { imageOrientation: 'from-image' }).then(function (bm) {
+        var sk = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+        var c = document.createElement('canvas'); c.width = Math.round(bm.width * sk); c.height = Math.round(bm.height * sk);
+        c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+        var url = c.toDataURL('image/jpeg', 0.82);
+        return { podglad: url, typ: 'image/jpeg', dane: url.split(',')[1] };
+      });
+    }
+    if (pole) pole.addEventListener('change', function () {
+      var pliki = [].slice.call(pole.files).filter(function (f) { return /^image\//.test(f.type); }).slice(0, MAKS - zdjecia.length);
+      pole.value = '';
+      if (!pliki.length) return;
+      pokazKomunikat('Przygotowuję zdjęcia…');
+      Promise.all(pliki.map(function (f) { return zmniejsz(f).catch(function () { return null; }); })).then(function (wyn) {
+        var zle = wyn.filter(function (x) { return !x; }).length;
+        zdjecia = zdjecia.concat(wyn.filter(Boolean)); rysujZdjecia();
+        pokazKomunikat(zle ? 'Nie udało się wczytać ' + zle + ' zdjęć. Spróbuj formatu JPG.' : '', !!zle);
+      });
+    });
+    function pokazKomunikat(t, blad) { kom.textContent = t; kom.className = 'okno-komunikat' + (blad ? ' blad' : (t && /Dziękujemy/.test(t) ? ' sukces' : '')); }
     dlg.querySelector('[data-zamknij]').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     forma.addEventListener('submit', function (e) {
       e.preventDefault();
       var temat = forma.temat.value.trim(), opis = forma.opis.value.trim();
       if (!temat || !opis) { pokazKomunikat('Uzupełnij temat i opis.', true); (temat ? forma.opis : forma.temat).focus(); return; }
-      wyslij.disabled = true; pokazKomunikat('Wysyłanie…');
-      var dane = JSON.stringify({ temat: temat, opis: opis, www: forma.www.value });
+      wyslij.disabled = true; pokazKomunikat(zdjecia.length ? 'Wysyłanie zdjęć… To może potrwać kilka sekund.' : 'Wysyłanie…');
+      var dane = JSON.stringify({ temat: temat, opis: opis, www: forma.www.value, zdjecia: zdjecia.map(function (z) { return { typ: z.typ, dane: z.dane }; }) });
       var wysylka = GOOGLE
         ? fetch(GOOGLE, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: dane }).then(function () { return { ok: true }; })
         : fetch('/api/zgloszenie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: dane }).then(function (r) { return r.ok ? r.json() : Promise.reject(); });
       wysylka
         .then(function (o) {
           if (!o || !o.ok) throw 0;
-          forma.reset(); pokazKomunikat('Wysłano. Dziękujemy!');
+          forma.reset(); zdjecia = []; if (pole) rysujZdjecia(); pokazKomunikat('Wysłano. Dziękujemy!');
           setTimeout(function () { if (dlg.open) dlg.close(); }, 1800);
         })
         .catch(function () { pokazKomunikat('Nie udało się wysłać. Sprawdź połączenie z internetem i spróbuj ponownie.', true); })
