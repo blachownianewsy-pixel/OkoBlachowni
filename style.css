@@ -28,12 +28,12 @@ img { display: block; max-width: 100%; }
 /* Etykiety i meta */
 .kategoria { font-size: 13px; font-weight: 600; color: var(--akcent); }
 .meta { font-size: 13px; color: var(--szary); }
-.zdjecie { background: #d9dde2; width: 100%; object-fit: cover; }
+.zdjecie { background: #d9dde2; width: 100%; height: auto; object-fit: cover; }
 
 /* Strona główna */
 .czolowka { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--linia); }
 .glowny { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.glowny .zdjecie { aspect-ratio: 16 / 9; }
+.glowny .zdjecie { aspect-ratio: 3 / 2; }
 .glowny h2 { margin: 0; font-family: var(--szeryf); font-weight: 700; font-size: 38px; line-height: 1.12; letter-spacing: -0.5px; }
 .glowny p { margin: 0; font-family: var(--szeryf); font-size: 19px; line-height: 1.5; color: #333; max-width: 64ch; }
 .boczne { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
@@ -66,8 +66,8 @@ img { display: block; max-width: 100%; }
 .artykul-glowa .lead { margin: 0; font-family: var(--szeryf); font-size: 21px; line-height: 1.45; color: #444; }
 .autor { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 0; border-top: 1px solid var(--linia); border-bottom: 1px solid var(--linia); font-size: 14px; }
 .autor span { color: var(--szary); }
-.galeria { max-width: 1000px; margin: 28px auto 0; padding: 0 24px; display: flex; flex-direction: column; gap: 10px; }
-.galeria .zdjecie { aspect-ratio: 16 / 9; }
+.galeria { max-width: 720px; margin: 28px auto 0; padding: 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.galeria .zdjecie { aspect-ratio: 3 / 2; }
 .miniatury { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .miniatury button { width: 96px; aspect-ratio: 3 / 2; padding: 0; border: 3px solid transparent; background: #dfe3e7; cursor: pointer; }
 .miniatury button[aria-pressed="true"] { border-color: var(--akcent); }
@@ -127,7 +127,13 @@ img { display: block; max-width: 100%; }
 .budowa p { margin: 0 0 8px; font-size: 17px; color: #444; }
 .budowa .przycisk-obrys { align-self: center; }
 .czolowka.pojedyncza { grid-template-columns: 1fr; }
-.czolowka.pojedyncza .glowny h2 { font-size: 46px; }
+.czolowka.pojedyncza .glowny { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 32px; row-gap: 12px; align-content: start; }
+.czolowka.pojedyncza .glowny > * { grid-column: 2; }
+.czolowka.pojedyncza .glowny > .zdjecie { grid-column: 1; grid-row: 1 / span 6; }
+.czolowka.pojedyncza .glowny .kategoria { align-self: end; }
+.czolowka.pojedyncza .glowny h2 { font-size: 34px; }
+.czolowka.pojedyncza .glowny p { font-size: 18px; }
+@media (max-width: 800px) { .czolowka.pojedyncza .glowny { display: flex; } .czolowka.pojedyncza .glowny .kategoria { align-self: flex-start; } .czolowka.pojedyncza .glowny h2 { font-size: 28px; } }
 
 /* Etykieta „Opinia” i źródła */
 .opinia { display: inline-block; margin-left: 6px; padding: 1px 7px; background: #A4262C; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; }
