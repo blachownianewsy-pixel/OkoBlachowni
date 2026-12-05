@@ -155,7 +155,7 @@
       '<div class="autor"><div><b>' + esc(a.autor) + '</b><br><span>' + dataPelna(d) + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '</span></div></div></div>' +
       galeria + '<div class="tresc">' + tresc + '</div></article>' +
       '<section class="komentarze" id="komentarze"><h2 class="sekcja-tytul">Komentarze</h2>' +
-      '<div class="kom-lista" aria-live="polite"><p class="pusto">Wczytywanie komentarzy…</p></div>' +
+      '<div class="kom-lista" aria-live="polite"></div>' +
       '<form class="kom-forma" novalidate><h3>Dodaj komentarz</h3>' +
       '<label for="k-podpis">Podpis</label><input id="k-podpis" name="podpis" maxlength="40" autocomplete="nickname" placeholder="Imię lub pseudonim" required>' +
       '<input name="www" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
@@ -193,13 +193,13 @@
     function rysuj() {
       lista.innerHTML = dane.length ? dane.map(function (k) {
         return '<article class="kom"><div class="kom-glowa"><b>' + esc(k.podpis) + '</b><span>' + esc(kiedyKom(k.data)) + '</span></div><p>' + esc(k.tresc) + '</p></article>';
-      }).join('') : '<p class="pusto">Nie ma jeszcze komentarzy. Napisz pierwszy.</p>';
+      }).join('') : '';
     }
     if (!U.formularzGoogle) { lista.innerHTML = '<p class="pusto">Komentarze są chwilowo niedostępne.</p>'; forma.hidden = true; return; }
     fetch(U.formularzGoogle + '?komentarze=' + encodeURIComponent(id) + '&t=' + Date.now())
       .then(function (r) { return r.json(); })
       .then(function (o) { dane = (o && o.komentarze) || []; rysuj(); })
-      .catch(function () { lista.innerHTML = '<p class="pusto">Nie udało się wczytać komentarzy. Odśwież stronę.</p>'; });
+      .catch(function () { lista.innerHTML = ''; });
     forma.addEventListener('submit', function (e) {
       e.preventDefault();
       var podpis = forma.podpis.value.trim(), tresc = forma.tresc.value.trim();
