@@ -136,8 +136,7 @@ img { display: block; max-width: 100%; }
 .zrodla a { text-decoration: underline; }
 
 /* Galeria w artykule: całe zdjęcie, także pionowe */
-.galeria .zdjecie { aspect-ratio: auto; width: auto; max-width: 100%; height: min(78vh, 720px); object-fit: contain; background: none; margin: 0 auto; }
-.galeria .miniatury { justify-content: center; }
+.galeria .zdjecie { aspect-ratio: 3 / 2; width: 100%; height: auto; max-height: none; object-fit: cover; background: none; }
 
 /* Komentarze */
 .komentarze { max-width: 720px; margin: 0 auto; padding: 0 24px 48px; }
