@@ -50,7 +50,7 @@
     return '<footer class="stopka">' + esc(U.nazwa) + ' – lokalny serwis mieszkańców.</footer>';
   }
   function wpis(a) {
-    return '<article class="wpis">' + zdjecie(a) + '<div><span class="kategoria">' + esc(a.kategoria) + '</span>' +
+    return '<article class="wpis">' + zdjecie(a) + '<div><span class="kategoria">' + etykieta(a) + '</span>' +
       '<h3><a href="' + link(a) + '">' + esc(a.tytul) + '</a></h3><span class="meta">' + kiedy(a.data) + '</span></div></article>';
   }
   function bocznaKolumna() {

@@ -14,7 +14,7 @@ window.USTAWIENIA = {
   formularzGoogle: "https://script.google.com/macros/s/AKfycbyUgUpAqFAIGPGb6ezxgskBJnDIJ_W8iH0K0MMVwcud7u47eJw-SQIHxyg6Krg9WVlJMg/exec",
   kategorie: ["Inwestycje", "Ogłoszenia"],
   /* Kategorie, które pokazują stronę „W budowie”. Usuń nazwę z listy, żeby pokazać artykuły. */
-  wBudowie: ["Inwestycje", "Ogłoszenia"]
+  wBudowie: ["Ogłoszenia"]
 };
 
 window.ARTYKULY = [
