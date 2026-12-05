@@ -151,3 +151,13 @@ img { display: block; max-width: 100%; }
 .kom-forma input:focus, .kom-forma textarea:focus { outline: 3px solid var(--akcent); outline-offset: 0; border-color: var(--akcent); }
 .kom-zasady { margin: 2px 0 0; font-size: 13px; color: var(--szary); }
 .kom-forma .przycisk-pelny { align-self: flex-start; }
+
+/* Wersja statyczna (SEO): nazwa w winiecie, ukryty nagłówek, nagłówki sekcji */
+.winieta-nazwa { font-family: var(--szeryf); font-weight: 700; font-size: 52px; letter-spacing: -1px; line-height: 1.15; }
+.winieta { padding-top: 20px; }
+.ukryty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.budowa-tytul { margin: 0; font-family: var(--szeryf); font-size: 44px; line-height: 1.1; }
+.zrodla h2 { margin: 0; font-family: var(--bezszeryf); font-size: 14px; font-weight: 700; color: #555; }
+.stopka a { margin-left: 8px; }
+h1.sekcja-tytul { font-family: var(--bezszeryf); }
+@media (max-width: 800px) { .winieta-nazwa { font-size: 34px; } .winieta svg { width: 34px; } }
