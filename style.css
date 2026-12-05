@@ -189,14 +189,15 @@ h1.sekcja-tytul { font-family: var(--bezszeryf); }
 .redaktor-imie span { font-family: var(--bezszeryf); font-size: 14px; color: var(--szary); }
 .tresc ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
 
-/* Artykuł z rysunkiem w tle (pole „tlo” w artykuly.js) – rysunek stoi na środku ekranu i nie przewija się */
-.tlo-art { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: flex; align-items: center; justify-content: center; }
-.tlo-art img { height: min(92vh, 1100px); width: auto; max-width: none; opacity: .32; }
+/* Artykuł z rysunkiem w tle (pole „tlo” w artykuly.js) – rysunek stoi na stałe za tekstem artykułu */
+.z-tlem .tresc { position: relative; isolation: isolate; }
+.tlo-art { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); width: 560px; max-width: 100%; z-index: -1; pointer-events: none; }
+.tlo-art img { width: 100%; height: auto; opacity: .32; }
 .z-tlem .artykul-glowa h1 { font-family: 'Jost', var(--bezszeryf); font-weight: 500; letter-spacing: -0.3px; }
 .z-tlem .artykul-glowa .lead { font-family: 'Jost', var(--bezszeryf); font-size: 19px; color: var(--tekst); }
 .z-tlem .artykul-glowa h1, .z-tlem .artykul-glowa .lead, .z-tlem .autor, .z-tlem .tresc p, .z-tlem .tresc h2, .z-tlem .tresc blockquote, .z-tlem .tresc li { text-shadow: 0 0 6px #fff, 0 0 3px #fff, 0 0 1px #fff; }
-.z-tlem .tresc > p:first-child::first-letter { float: left; font-size: 62px; line-height: .82; font-weight: 700; padding: 5px 8px 0 0; }
+.z-tlem .tresc > p:first-of-type::first-letter { float: left; font-size: 62px; line-height: .82; font-weight: 700; padding: 5px 8px 0 0; }
 .z-tlem .tresc h2 { font-family: 'Jost', var(--bezszeryf); font-weight: 500; }
 .z-tlem .tresc blockquote { border-left-color: #C8102E; }
 .z-tlem .winieta, .z-tlem .menu, .z-tlem .komentarze, .z-tlem .wiecej { background: transparent; }
-@media (max-width: 760px) { .tlo-art img { height: auto; width: 115vw; opacity: .25; } }
+@media (max-width: 760px) { .tlo-art img { opacity: .25; } }
