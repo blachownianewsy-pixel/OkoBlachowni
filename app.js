@@ -29,7 +29,7 @@
     var przyciski = [].slice.call(document.querySelectorAll('.miniatury button'));
     przyciski.forEach(function (b) {
       b.addEventListener('click', function () {
-        duze.src = b.dataset.src; duze.alt = b.dataset.alt;
+        duze.srcset = b.dataset.srcset || ''; duze.src = b.dataset.src; duze.alt = b.dataset.alt;
         podpis.textContent = b.dataset.podpis;
         przyciski.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       });

@@ -173,3 +173,4 @@ h1.sekcja-tytul { font-family: var(--bezszeryf); }
 .z-dodaj:hover { border-color: var(--akcent); color: var(--akcent); }
 .z-zdjecia input:focus-visible + .z-dodaj { outline: 3px solid var(--akcent); }
 .z-dodaj[hidden] { display: none; }
+.stopka a { text-decoration: underline; }
