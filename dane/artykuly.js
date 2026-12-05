@@ -14,7 +14,7 @@ window.USTAWIENIA = {
   podtytul: "Wiadomości z naszego osiedla, pisane przez sąsiadów",
   email: "blachownianewsy@gmail.com",
   /* Adres skryptu Google do zgłoszeń (google/INSTRUKCJA.md). Pusty = zgłoszenia zapisują się lokalnie w folderze News. */
-  formularzGoogle: "",
+  formularzGoogle: "https://script.google.com/macros/s/AKfycbyUgUpAqFAIGPGb6ezxgskBJnDIJ_W8iH0K0MMVwcud7u47eJw-SQIHxyg6Krg9WVlJMg/exec",
   kategorie: ["Inwestycje", "Ogłoszenia"]
 };
 
