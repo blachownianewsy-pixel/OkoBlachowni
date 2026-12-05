@@ -119,3 +119,12 @@ img { display: block; max-width: 100%; }
 .przycisk-obrys { font: inherit; background: #fff; cursor: pointer; color: var(--tekst); }
 .przycisk-pelny { font: inherit; font-weight: 600; font-size: 14px; padding: 10px 22px; border: 0; background: var(--akcent); color: #fff; cursor: pointer; }
 .przycisk-pelny:disabled { opacity: .6; cursor: wait; }
+
+/* Strona „W budowie” */
+.budowa { max-width: 560px; margin: 0 auto; padding: 56px 0 72px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.barierka { width: min(240px, 70vw); height: auto; margin-bottom: 8px; }
+.budowa h2 { margin: 0; font-family: var(--szeryf); font-size: 44px; line-height: 1.1; }
+.budowa p { margin: 0 0 8px; font-size: 17px; color: #444; }
+.budowa .przycisk-obrys { align-self: center; }
+.czolowka.pojedyncza { grid-template-columns: 1fr; }
+.czolowka.pojedyncza .glowny h2 { font-size: 46px; }

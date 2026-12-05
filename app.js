@@ -29,7 +29,7 @@
   function link(a) { return 'artykul.html#' + encodeURIComponent(a.id); }
   function zdjecie(a, klasa) {
     var z = a.zdjecia && a.zdjecia[0];
-    if (!z) return '<div class="zdjecie ' + (klasa || '') + '" aria-hidden="true"></div>';
+    if (!z) return '';
     return '<img class="zdjecie ' + (klasa || '') + '" src="' + esc(z.plik) + '" alt="' + esc(z.podpis || a.tytul) + '" loading="lazy">';
   }
   var OKO = '<svg width="44" height="28" viewBox="0 0 44 28" aria-hidden="true"><path d="M2 14C8 4 16 1 22 1s14 3 20 13c-6 10-14 13-20 13S8 24 2 14Z" fill="none" stroke="#121212" stroke-width="2.5"/><circle cx="22" cy="14" r="7" fill="#1B4F8A"/><circle cx="22" cy="14" r="2.5" fill="#fff"/></svg>';
@@ -62,22 +62,40 @@
       '</aside>';
   }
 
+  var BARIERKA = '<svg class="barierka" viewBox="0 0 240 170" role="img" aria-label="Barierka budowlana">' +
+    '<defs><pattern id="pasy" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="28" fill="#F2B705"/><rect x="14" width="14" height="28" fill="#121212"/></pattern></defs>' +
+    '<rect x="44" y="70" width="10" height="92" fill="#121212"/><rect x="186" y="70" width="10" height="92" fill="#121212"/>' +
+    '<rect x="30" y="158" width="38" height="8" fill="#121212"/><rect x="172" y="158" width="38" height="8" fill="#121212"/>' +
+    '<rect x="20" y="62" width="200" height="40" rx="3" fill="url(#pasy)" stroke="#121212" stroke-width="3"/>' +
+    '<rect x="20" y="112" width="200" height="24" rx="3" fill="url(#pasy)" stroke="#121212" stroke-width="3"/>' +
+    '<path d="M76 34C90 16 105 10 120 10s30 6 44 24c-14 18-29 24-44 24s-30-6-44-24Z" fill="#fff" stroke="#121212" stroke-width="4"/>' +
+    '<circle cx="120" cy="34" r="12" fill="#1B4F8A"/><circle cx="120" cy="34" r="4.5" fill="#fff"/></svg>';
+
+  function wBudowie(kat) {
+    document.title = kat + ' – ' + U.nazwa;
+    document.body.innerHTML = naglowek(kat) +
+      '<main class="kontener"><section class="budowa">' + BARIERKA +
+      '<h2>W budowie</h2><p>Sekcja „' + esc(kat) + '” jest w przygotowaniu. Zajrzyj wkrótce.</p>' +
+      '<a class="przycisk-obrys" href="index.html">Wróć na stronę główną</a></section></main>' + stopka();
+  }
+
   function stronaGlowna() {
     var kat = params.get('kategoria');
+    if (kat && (U.wBudowie || []).indexOf(kat) !== -1) return wBudowie(kat);
     var lista = kat ? LISTA.filter(function (a) { return a.kategoria === kat; }) : LISTA;
     var html = naglowek(kat);
     if (!kat && lista.length) {
       var glowny = lista.filter(function (a) { return a.wyrozniony; })[0] || lista[0];
       var reszta = lista.filter(function (a) { return a !== glowny; });
       var boczne = reszta.slice(0, 3);
-      html += '<main class="kontener"><div class="czolowka">' +
+      html += '<main class="kontener"><div class="czolowka' + (boczne.length ? '' : ' pojedyncza') + '">' +
         '<article class="glowny">' + zdjecie(glowny) + '<span class="kategoria">' + esc(glowny.kategoria) + '</span>' +
         '<h2><a href="' + link(glowny) + '">' + esc(glowny.tytul) + '</a></h2><p>' + esc(glowny.lead) + '</p>' +
         '<span class="meta">' + esc(glowny.autor) + ', ' + kiedy(glowny.data) + '</span></article>' +
-        '<div class="boczne">' + boczne.map(function (a, i) {
+        (boczne.length ? '<div class="boczne">' : '') + boczne.map(function (a, i) {
           return '<article class="boczny">' + (i === 0 ? zdjecie(a) : '') + '<span class="kategoria">' + esc(a.kategoria) + '</span>' +
             '<h3><a href="' + link(a) + '">' + esc(a.tytul) + '</a></h3><span class="meta">' + kiedy(a.data) + '</span></article>';
-        }).join('') + '</div></div>';
+        }).join('') + (boczne.length ? '</div>' : '') + '</div>';
       lista = reszta.slice(3);
     } else {
       html += '<main class="kontener">';
@@ -137,7 +155,7 @@
     }
   }
 
-  /* Okno "Wyślij informację" – zgłoszenia zapisuje serwer (uruchom-strone.bat) do folderu News */
+  /* Okno "Wyślij informację" – zgłoszenia zapisuje serwer (uruchom-strone.bat) do folderu Zgłoszenia */
   function oknoZgloszenia() {
     var dlg = document.createElement('dialog');
     dlg.className = 'okno';
