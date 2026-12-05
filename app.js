@@ -86,7 +86,7 @@
       document.title = U.nazwa;
       document.body.innerHTML = naglowek() +
         '<main class="kontener"><section class="budowa">' + BARIERKA +
-        '<h2>Pierwsze artykuły już wkrótce</h2><p>Oko Blachowni dopiero startuje. Wiesz, co się dzieje na osiedlu? Daj nam znać.</p>' +
+        '<h2>Pierwsze artykuły już wkrótce</h2><p>Startuje lokalny serwis z wiadomościami z naszego osiedla. Będziemy pisać o tym, co się dzieje w Blachowni.</p>' +
         '<button type="button" class="przycisk-pelny" data-zglos>Wyślij informację</button></section></main>' + stopka();
       return;
     }
