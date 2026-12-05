@@ -25,13 +25,8 @@ window.ARTYKULY = [
     data: "2026-12-05T13:00",
     autor: "Redakcja",
     wyrozniony: true,
-    lead: "Startuje lokalny serwis z wiadomościami z naszego osiedla. Będziemy pisać o tym, co się dzieje w Blachowni.",
+    lead: "Niezależne wiadomości z Blachowni, krótko i konkretnie. Piszemy o tym, co zmienia się na osiedlu i kogo to dotyczy. Masz temat? Kliknij „Wyślij informację”.",
     zdjecia: [],
-    tresc: [
-      "Oko Blachowni to strona tworzona przez mieszkańców dla mieszkańców. Chcemy, żeby w jednym miejscu było widać, co się zmienia na osiedlu i kogo to dotyczy.",
-      "Piszemy krótko i konkretnie. Przy każdej inwestycji podajemy termin, koszt i to, gdzie można zgłaszać uwagi.",
-      { naglowek: "Masz temat?" },
-      "Napisz do nas i wyślij zdjęcie. Sprawdzimy i opiszemy."
-    ]
+    tresc: []
   }
 ];
