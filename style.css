@@ -32,7 +32,7 @@ button { font: inherit; color: inherit; }
 .menu { display: flex; gap: 22px; color: var(--tekst-2); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .menu a:hover { color: #fff; text-decoration: none; }
 .menu a[aria-current="page"] { color: var(--zolty); }
-.dzis { color: var(--tekst); }
+.dzis { color: var(--tekst); margin-left: auto; }
 .wys { flex-shrink: 0; margin-left: auto; background: var(--zolty); color: #000; border: 0; border-radius: 6px; padding: 10px 14px; font: 700 14px/1 var(--glowny-krój); cursor: pointer; }
 .wys:hover { background: #ffe14d; }
 .znak { display: block; padding: 18px 28px 14px; font: 700 clamp(40px, 6vw, 76px)/.86 var(--glowny-krój); letter-spacing: -.055em; white-space: nowrap; overflow: hidden; border-bottom: 1px solid var(--linia); }
@@ -61,12 +61,12 @@ button { font: inherit; color: inherit; }
 .linia time small { display: block; color: var(--szary); font-size: 12px; }
 .linia h3 { margin: 0; font: 500 19px/1.25 var(--glowny-krój); letter-spacing: -.02em; }
 .linia.pusta h3 { color: #6c6c78; }
-.kafle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--linia); }
+.kafle { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-bottom: 1px solid var(--linia); }
 .kafel { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 240px; padding: 26px 28px; border: 0; border-right: 1px solid var(--linia); background: none; text-align: left; }
 .kafel:last-child { border-right: 0; }
 .kafel small { font: 500 13px/1 var(--glowny-krój); color: var(--tekst-2); }
 .kafel b { font: 700 27px/1.06 var(--glowny-krój); letter-spacing: -.03em; }
-.kafel .zdjecie { border-radius: 6px; aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+.kafel .zdjecie { border-radius: 6px; aspect-ratio: 3 / 2; max-height: 280px; object-fit: cover; width: 100%; }
 a.kafel:hover { text-decoration: none; }
 a.kafel:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .kafel.zolty { background: var(--zolty); color: #000; cursor: pointer; }
@@ -189,7 +189,8 @@ h1.sekcja-tytul { font: 700 clamp(30px, 4vw, 48px)/1 var(--glowny-krój); color:
 
 /* ---------- Telefon ---------- */
 @media (max-width: 860px) {
-  .siatka, .kafle, .dol { grid-template-columns: 1fr; }
+  .siatka, .dol { grid-template-columns: 1fr; }
+  .kafle { grid-auto-flow: row; }
   .glow { border-right: 0; border-bottom: 1px solid var(--linia); min-height: 0; }
   .glow-tlo { width: 300px; bottom: -130px; right: -60px; }
   .kafel { border-right: 0; border-bottom: 1px solid var(--linia); min-height: 0; }
