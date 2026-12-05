@@ -26,6 +26,7 @@
     if (min < 7 * 24 * 60) return Math.floor(min / 1440) + ' dni temu';
     return dataPelna(d);
   }
+  function etykieta(a) { return esc(a.kategoria) + (a.opinia ? ' <span class="opinia">Opinia</span>' : ''); }
   function link(a) { return 'artykul.html#' + encodeURIComponent(a.id); }
   function zdjecie(a, klasa) {
     var z = a.zdjecia && a.zdjecia[0];
@@ -97,11 +98,11 @@
       var reszta = lista.filter(function (a) { return a !== glowny; });
       var boczne = reszta.slice(0, 3);
       html += '<main class="kontener"><div class="czolowka' + (boczne.length ? '' : ' pojedyncza') + '">' +
-        '<article class="glowny">' + zdjecie(glowny) + '<span class="kategoria">' + esc(glowny.kategoria) + '</span>' +
+        '<article class="glowny">' + zdjecie(glowny) + '<span class="kategoria">' + etykieta(glowny) + '</span>' +
         '<h2><a href="' + link(glowny) + '">' + esc(glowny.tytul) + '</a></h2><p>' + esc(glowny.lead) + '</p>' +
         '<span class="meta">' + esc(glowny.autor) + ', ' + kiedy(glowny.data) + '</span></article>' +
         (boczne.length ? '<div class="boczne">' : '') + boczne.map(function (a, i) {
-          return '<article class="boczny">' + (i === 0 ? zdjecie(a) : '') + '<span class="kategoria">' + esc(a.kategoria) + '</span>' +
+          return '<article class="boczny">' + (i === 0 ? zdjecie(a) : '') + '<span class="kategoria">' + etykieta(a) + '</span>' +
             '<h3><a href="' + link(a) + '">' + esc(a.tytul) + '</a></h3><span class="meta">' + kiedy(a.data) + '</span></article>';
         }).join('') + (boczne.length ? '</div>' : '') + '</div>';
       lista = reszta.slice(3);
@@ -129,6 +130,11 @@
       if (el.cytat) return '<blockquote>' + esc(el.cytat) + (el.kto ? '<footer class="podpis">' + esc(el.kto) + '</footer>' : '') + '</blockquote>';
       return '';
     }).join('');
+    if (a.zrodla && a.zrodla.length) {
+      tresc += '<div class="zrodla"><b>Źródła</b><ul>' + a.zrodla.map(function (z) {
+        return '<li><a href="' + esc(z.url) + '" target="_blank" rel="noopener">' + esc(z.nazwa) + '</a></li>';
+      }).join('') + '</ul></div>';
+    }
     if (a.skrot) {
       tresc += '<div class="skrot"><b>W skrócie</b><dl>' + Object.keys(a.skrot).map(function (k) {
         return '<dt>' + esc(k) + '</dt><dd>' + esc(a.skrot[k]) + '</dd>';
@@ -144,7 +150,7 @@
     var inne = LISTA.filter(function (x) { return x !== a; }).slice(0, 3);
     document.title = a.tytul + ' – ' + U.nazwa;
     document.body.innerHTML = naglowek(a.kategoria) +
-      '<main><article><div class="artykul-glowa"><a class="kategoria" href="index.html?kategoria=' + encodeURIComponent(a.kategoria) + '">' + esc(a.kategoria) + '</a>' +
+      '<main><article><div class="artykul-glowa"><span class="kategoria"><a href="index.html?kategoria=' + encodeURIComponent(a.kategoria) + '">' + esc(a.kategoria) + '</a>' + (a.opinia ? ' <span class="opinia">Opinia</span>' : '') + '</span>' +
       '<h1>' + esc(a.tytul) + '</h1><p class="lead">' + esc(a.lead) + '</p>' +
       '<div class="autor"><div><b>' + esc(a.autor) + '</b><br><span>' + dataPelna(d) + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '</span></div></div></div>' +
       galeria + '<div class="tresc">' + tresc + '</div></article>' +

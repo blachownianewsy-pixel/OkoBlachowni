@@ -19,12 +19,39 @@ window.USTAWIENIA = {
 
 window.ARTYKULY = [
   {
+    id: "koszykowka-na-kostce",
+    tytul: "Koszykówka na kostce brukowej? To pieniądze wyrzucone w błoto",
+    kategoria: "Inwestycje",
+    opinia: true,
+    data: "2026-12-05T15:10",
+    autor: "Komentarz redakcji",
+    wyrozniony: true,
+    lead: "Przy ul. Grabowej ma powstać boisko do koszykówki z wiatą, na kostce brukowej, z budżetu obywatelskiego. Dobrze, że będzie boisko. Źle, że na nawierzchni, na której nikt rozsądny w kosza nie gra.",
+    zdjecia: [
+      { plik: "zdjecia/boisko-grabowa-1.webp", podpis: "Plac budowy boiska przy ul. Grabowej.", autor: "Oko Blachowni" },
+      { plik: "zdjecia/boisko-grabowa-2.webp", podpis: "Teren pod boisko, w tle hala.", autor: "Oko Blachowni" },
+      { plik: "zdjecia/boisko-grabowa-3.webp", podpis: "Podbudowa z kruszywa pod przyszłą nawierzchnię.", autor: "Oko Blachowni" }
+    ],
+    tresc: [
+      "Gmina rozpoczęła 4 listopada postępowanie w sprawie lokalizacji boiska przy ul. Grabowej. Pomysł jest dobry: młodzież z osiedla potrzebuje miejsca do gry. Diabeł tkwi jednak w nawierzchni.",
+      "Kostka brukowa jest stworzona do chodników, parkingów i podjazdów, a nie do sportu. Fugi między kostkami sprawiają, że piłka odbija się nierówno, a każdy kozioł to loteria. Z czasem kostka osiada i robią się uskoki, o które łatwo skręcić kostkę – tym razem tę w nodze.",
+      "Do tego beton praktycznie nie amortyzuje. Koszykówka to skoki i lądowania, setki razy w czasie jednego meczu. Profesjonalne nawierzchnie sportowe, jak poliuretan czy tartan, projektuje się właśnie po to, żeby przejęły część tego uderzenia. Kostka przenosi je prosto na kolana i kręgosłup.",
+      { naglowek: "Mieszkańcy widzą to samo" },
+      "W komentarzach pod informacją o inwestycji pytania same się nasuwają: czy ktoś decydujący o projekcie grał kiedyś w kosza na kostce? Mieszkańcy piszą o stawach i kręgosłupie, proponują asfalt albo tartan. Zwolennicy kostki mówią, że jest tania i łatwo odśnieżyć. Tylko że boisko nie jest od odśnieżania, tylko od gry.",
+      { cytat: "Lepiej zrobić boisko raz, a porządnie, niż za kilka lat płacić za przeróbkę." },
+      { naglowek: "Co dalej" },
+      "Prace już ruszyły: teren jest wykopany, a na miejscu leży podbudowa z kruszywa. Samej nawierzchni jeszcze nie ma, więc wciąż jest czas, żeby ją zmienić. Apelujemy do gminy: niech to będzie asfalt albo nawierzchnia sportowa. Jeśli masz zdanie w tej sprawie, napisz do nas przez „Wyślij informację”."
+    ],
+    zrodla: [
+      { nazwa: "gminablachownia.pl – Będzie boisko do koszykówki przy ul. Grabowej w Blachowni", url: "https://gminablachownia.pl/wiadomosci/bedzie-boisko-do-koszykowki-przy-ul-grabowej-w-blachowni/" }
+    ]
+  },
+  {
     id: "witamy",
     tytul: "Witamy w Oku Blachowni",
     kategoria: "Ogłoszenia",
     data: "2026-12-05T13:00",
     autor: "Redakcja",
-    wyrozniony: true,
     lead: "Niezależne wiadomości z Blachowni, krótko i konkretnie. Piszemy o tym, co zmienia się na osiedlu i kogo to dotyczy. Masz temat? Kliknij „Wyślij informację”.",
     zdjecia: [],
     tresc: []
