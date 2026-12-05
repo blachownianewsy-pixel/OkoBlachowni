@@ -1,0 +1,121 @@
+/* Oko Blachowni – wygląd strony (wariant A: Gazeta) */
+:root {
+  --akcent: #1B4F8A;
+  --tekst: #121212;
+  --szary: #666;
+  --linia: #ddd;
+  --tlo-ramki: #f3f5f8;
+  --szeryf: 'Source Serif 4', Georgia, serif;
+  --bezszeryf: 'Libre Franklin', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--bezszeryf); color: var(--tekst); background: #fff; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
+img { display: block; max-width: 100%; }
+.kontener { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Nagłówek */
+.pasek { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; font-size: 13px; color: #555; }
+.winieta { text-align: center; padding: 6px 0 18px; border-bottom: 1px solid var(--tekst); }
+.winieta a { display: inline-flex; align-items: center; gap: 14px; }
+.winieta h1 { margin: 0; font-family: var(--szeryf); font-weight: 700; font-size: 52px; letter-spacing: -1px; }
+.winieta p { margin: 6px 0 0; font-family: var(--szeryf); font-style: italic; font-size: 15px; color: #555; }
+.menu { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; padding: 12px 0; border-bottom: 3px double var(--tekst); font-size: 14px; font-weight: 500; }
+.menu a[aria-current="page"] { color: var(--akcent); font-weight: 700; }
+
+/* Etykiety i meta */
+.kategoria { font-size: 13px; font-weight: 600; color: var(--akcent); }
+.meta { font-size: 13px; color: var(--szary); }
+.zdjecie { background: #d9dde2; width: 100%; object-fit: cover; }
+
+/* Strona główna */
+.czolowka { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--linia); }
+.glowny { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.glowny .zdjecie { aspect-ratio: 16 / 9; }
+.glowny h2 { margin: 0; font-family: var(--szeryf); font-weight: 700; font-size: 38px; line-height: 1.12; letter-spacing: -0.5px; }
+.glowny p { margin: 0; font-family: var(--szeryf); font-size: 19px; line-height: 1.5; color: #333; max-width: 64ch; }
+.boczne { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.boczny { display: flex; flex-direction: column; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--linia); }
+.boczny:last-child { border-bottom: 0; }
+.boczny .zdjecie { aspect-ratio: 3 / 2; }
+.boczny h3 { margin: 0; font-family: var(--szeryf); font-weight: 600; font-size: 22px; line-height: 1.2; }
+
+.dol { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding: 28px 0 48px; }
+.sekcja-tytul { margin: 0 0 12px; font-size: 18px; font-weight: 700; border-top: 2px solid var(--tekst); padding-top: 10px; }
+.wpis { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid #e5e5e5; }
+.wpis .zdjecie { width: 180px; flex-shrink: 0; aspect-ratio: 3 / 2; }
+.wpis > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wpis h3 { margin: 0; font-family: var(--szeryf); font-weight: 600; font-size: 21px; line-height: 1.25; }
+.pusto { padding: 24px 0; color: var(--szary); font-size: 16px; }
+
+.boczna-kolumna { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.popularne { margin: 0; padding-left: 28px; font-family: var(--szeryf); font-size: 18px; line-height: 1.35; display: flex; flex-direction: column; gap: 14px; }
+.ramka { background: var(--tlo-ramki); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ramka h2 { margin: 0; font-family: var(--szeryf); font-size: 22px; }
+.ramka p { margin: 0; font-size: 15px; line-height: 1.45; color: #444; }
+.przycisk-obrys { align-self: flex-start; border: 1px solid var(--tekst); padding: 10px 16px; font-weight: 600; font-size: 14px; }
+.kalendarz { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+.kalendarz div { display: flex; gap: 14px; }
+.kalendarz b { width: 60px; flex-shrink: 0; }
+
+/* Strona artykułu */
+.artykul-glowa { max-width: 720px; margin: 0 auto; padding: 40px 24px 0; display: flex; flex-direction: column; gap: 16px; }
+.artykul-glowa h1 { margin: 0; font-family: var(--szeryf); font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.6px; }
+.artykul-glowa .lead { margin: 0; font-family: var(--szeryf); font-size: 21px; line-height: 1.45; color: #444; }
+.autor { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 0; border-top: 1px solid var(--linia); border-bottom: 1px solid var(--linia); font-size: 14px; }
+.autor span { color: var(--szary); }
+.galeria { max-width: 1000px; margin: 28px auto 0; padding: 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.galeria .zdjecie { aspect-ratio: 16 / 9; }
+.miniatury { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.miniatury button { width: 96px; aspect-ratio: 3 / 2; padding: 0; border: 3px solid transparent; background: #dfe3e7; cursor: pointer; }
+.miniatury button[aria-pressed="true"] { border-color: var(--akcent); }
+.miniatury img { width: 100%; height: 100%; object-fit: cover; }
+.podpis { font-size: 13px; color: var(--szary); }
+.tresc { max-width: 720px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 22px; font-family: var(--szeryf); font-size: 19px; line-height: 1.65; }
+.tresc p { margin: 0; }
+.tresc h2 { margin: 8px 0 0; font-family: var(--bezszeryf); font-size: 22px; }
+.tresc blockquote { margin: 8px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--akcent); font-size: 24px; line-height: 1.4; font-style: italic; }
+.skrot { background: var(--tlo-ramki); padding: 18px 20px; font-family: var(--bezszeryf); font-size: 15px; line-height: 1.6; }
+.skrot dl { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; }
+.skrot dt { font-weight: 600; }
+.skrot dd { margin: 0; }
+.wiecej { max-width: 720px; margin: 0 auto; padding: 0 24px 48px; }
+
+.stopka { background: var(--tekst); color: #ccc; padding: 28px 24px; font-size: 13px; text-align: center; }
+.stopka a { color: #fff; }
+
+/* Telefon */
+@media (max-width: 800px) {
+  .winieta h1 { font-size: 34px; }
+  .winieta svg { width: 34px; }
+  .menu { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 20px; }
+  .czolowka, .dol { grid-template-columns: 1fr; }
+  .glowny h2 { font-size: 28px; }
+  .glowny p { font-size: 17px; }
+  .wpis { flex-direction: row-reverse; gap: 14px; }
+  .wpis .zdjecie { width: 96px; aspect-ratio: 1 / 1; }
+  .wpis h3 { font-size: 18px; }
+  .artykul-glowa h1 { font-size: 32px; }
+  .artykul-glowa .lead { font-size: 18px; }
+  .tresc { font-size: 18px; }
+  .pasek .data { display: none; }
+}
+
+/* Okno „Wyślij informację” */
+.okno { border: 0; padding: 0; width: min(560px, calc(100% - 32px)); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.okno::backdrop { background: rgba(18,18,18,.55); }
+.okno-forma { padding: 28px; display: flex; flex-direction: column; gap: 8px; font-family: var(--bezszeryf); }
+.okno-forma h2 { margin: 0; font-family: var(--szeryf); font-size: 28px; }
+.okno-opis { margin: 0 0 10px; color: #444; font-size: 15px; }
+.okno-forma label { font-size: 14px; font-weight: 600; margin-top: 6px; }
+.okno-forma input, .okno-forma textarea { font: inherit; font-size: 16px; padding: 11px 12px; border: 1px solid #bbb; border-radius: 0; resize: vertical; }
+.okno-forma input:focus, .okno-forma textarea:focus { outline: 3px solid var(--akcent); outline-offset: 0; border-color: var(--akcent); }
+.okno-komunikat { margin: 4px 0 0; min-height: 1.4em; font-size: 14px; }
+.okno-komunikat.blad { color: #A4262C; }
+.okno-komunikat.sukces { color: #1E6B3A; font-weight: 600; }
+.okno-przyciski { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.przycisk-obrys { font: inherit; background: #fff; cursor: pointer; color: var(--tekst); }
+.przycisk-pelny { font: inherit; font-weight: 600; font-size: 14px; padding: 10px 22px; border: 0; background: var(--akcent); color: #fff; cursor: pointer; }
+.przycisk-pelny:disabled { opacity: .6; cursor: wait; }

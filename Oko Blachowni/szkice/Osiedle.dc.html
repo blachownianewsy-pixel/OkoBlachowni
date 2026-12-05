@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Oko Blachowni – wariant C Osiedle</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#1A1F1C;text-decoration:none}a:hover{text-decoration:underline}
+</style>
+</helmet>
+<div style="font-family: 'Work Sans', sans-serif; color: #1A1F1C; background: #ffffff; min-height: 100%">
+  <header style="background: {{accent}}; color: #fff">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#fff"/><path d="M7 20c4-6 8.5-9 13-9s9 3 13 9c-4 6-8.5 9-13 9s-9-3-13-9Z" fill="none" stroke="{{accent}}" stroke-width="2.5"/><circle cx="20" cy="20" r="4.5" fill="{{accent}}"/></svg>
+        <div>
+          <h1 style="margin: 0; font-family: 'Bitter', serif; font-weight: 800; font-size: 28px; line-height: 1">Oko Blachowni</h1>
+          <span style="font-size: 13px; opacity: 0.85">Twoje osiedle, z bliska</span>
+        </div>
+      </div>
+      <nav style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; font-weight: 500">
+        <a href="#" style="color: #fff">Wiadomości</a><a href="#" style="color: #fff">Inwestycje</a><a href="#" style="color: #fff">Dyskusje</a><a href="#" style="color: #fff">Ogłoszenia</a><a href="#" style="color: #fff">Kalendarz</a>
+      </nav>
+      <div style="display: flex; gap: 10px">
+        <a href="#" style="color: #fff; border: 1px solid rgba(255,255,255,0.7); padding: 9px 14px; border-radius: 999px; font-size: 14px; font-weight: 600">Wyślij cynk</a>
+        <a href="Dodaj.dc.html" style="background: #fff; color: {{accent}}; padding: 9px 14px; border-radius: 999px; font-size: 14px; font-weight: 600">Dodaj artykuł</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 48px">
+    <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+      <article style="grid-column: span 2; position: relative; min-height: 420px; border-radius: 14px; overflow: hidden; background: #C9D3CC; display: flex; align-items: flex-end">
+        <span style="position: absolute; top: 16px; left: 16px; font-size: 12px; color: #4A554E">Zdjęcie główne</span>
+        <div style="background: #ffffff; margin: 20px; padding: 22px 24px; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+          <span style="font-size: 13px; font-weight: 600; color: {{accent}}">Inwestycje, ul. [NAZWA ULICY]</span>
+          <h2 style="margin: 0; font-family: 'Bitter', serif; font-weight: 800; font-size: 32px; line-height: 1.15"><a href="#">[Tytuł głównej sprawy tygodnia na osiedlu]</a></h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3B443E">Dwa zdania leadu. Co się zmieni dla mieszkańców i od kiedy.</p>
+          <span style="font-size: 13px; color: #5C665F">Jan Nowak, dziś 9:15, 27 komentarzy</span>
+        </div>
+      </article>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <sc-for list="{{side}}" as="s" hint-placeholder-count="3">
+          <article style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid #E2E6E3">
+            <span style="font-size: 13px; font-weight: 600; color: {{accent}}">{{s.place}}</span>
+            <h3 style="margin: 0; font-family: 'Bitter', serif; font-weight: 700; font-size: 20px; line-height: 1.25"><a href="#">{{s.title}}</a></h3>
+            <span style="font-size: 13px; color: #5C665F">{{s.meta}}</span>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+        <h2 style="margin: 0; font-family: 'Bitter', serif; font-weight: 800; font-size: 28px">Inwestycje na osiedlu</h2>
+        <a href="#" style="font-weight: 600; font-size: 15px; color: {{accent}}">Wszystkie inwestycje</a>
+      </div>
+      <p style="margin: 0; font-size: 16px; color: #3B443E; max-width: 70ch">Śledzimy każdą budowę i remont od zapowiedzi do otwarcia. Pod każdą możesz zostawić komentarz.</p>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+        <sc-for list="{{inv}}" as="i" hint-placeholder-count="3">
+          <article style="border: 1px solid #DCE2DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+            <span style="align-self: flex-start; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: {{i.bg}}; color: {{i.fg}}">{{i.status}}</span>
+            <h3 style="margin: 0; font-family: 'Bitter', serif; font-weight: 700; font-size: 20px; line-height: 1.25"><a href="#">{{i.name}}</a></h3>
+            <div style="height: 8px; background: #E8ECE9; border-radius: 4px; overflow: hidden"><div style="height: 8px; width: {{i.pct}}; background: {{accent}}"></div></div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px; color: #3B443E"><span>{{i.when}}</span><span>{{i.comments}}</span></div>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+      <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+        <h2 style="margin: 0; font-family: 'Bitter', serif; font-weight: 800; font-size: 28px">Głos mieszkańców</h2>
+        <sc-for list="{{talk}}" as="c" hint-placeholder-count="3">
+          <div style="display: flex; gap: 14px; padding: 16px; background: #F3F6F4; border-radius: 12px">
+            <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: #BFCBC3; display: flex; align-items: center; justify-content: center; font-weight: 600">{{c.ini}}</div>
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+              <span style="font-size: 14px"><b>{{c.who}}</b> pod artykułem <a href="#" style="color: {{accent}}">{{c.where}}</a></span>
+              <p style="margin: 0; font-size: 16px; line-height: 1.5">{{c.text}}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <aside style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-family: 'Bitter', serif; font-weight: 800; font-size: 28px">Kalendarz</h2>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; gap: 14px; align-items: center"><div style="width: 52px; text-align: center; border: 1px solid #DCE2DE; border-radius: 8px; padding: 6px 0"><b style="display: block; font-size: 20px">12</b><span style="font-size: 12px">gru</span></div><span style="font-size: 15px">Jarmark świąteczny</span></div>
+          <div style="display: flex; gap: 14px; align-items: center"><div style="width: 52px; text-align: center; border: 1px solid #DCE2DE; border-radius: 8px; padding: 6px 0"><b style="display: block; font-size: 20px">15</b><span style="font-size: 12px">gru</span></div><span style="font-size: 15px">Sesja rady miasta</span></div>
+          <div style="display: flex; gap: 14px; align-items: center"><div style="width: 52px; text-align: center; border: 1px solid #DCE2DE; border-radius: 8px; padding: 6px 0"><b style="display: block; font-size: 20px">20</b><span style="font-size: 12px">gru</span></div><span style="font-size: 15px">Zbiórka dla schroniska</span></div>
+        </div>
+      </aside>
+    </section>
+  </div>
+  <footer style="background: #1A1F1C; color: #C9D1CC; padding: 28px 24px; text-align: center; font-size: 13px">Oko Blachowni. Piszą sąsiedzi, dla sąsiadów. Kontakt: [TWÓJ E-MAIL]</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#17603A","options":["#17603A","#1F4E8C","#8A3B12"]},"$preview":{"width":1280,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#17603A',
+      side: [
+        { place: 'Przy szkole', title: 'Rodzice chcą progu zwalniającego przed wejściem', meta: '2 godz. temu, 9 komentarzy' },
+        { place: 'Park', title: 'Nowe ławki i kosze. Kto za nie zapłacił?', meta: 'Wczoraj' },
+        { place: 'Rynek', title: 'Jarmark świąteczny: lista wystawców', meta: 'Wczoraj, 4 komentarze' }
+      ],
+      inv: [
+        { status: 'W budowie', bg: '#FCE9B6', fg: '#6B4A00', name: 'Przebudowa ul. [NAZWA]', pct: '60%', when: 'Koniec: [MIESIĄC]', comments: '27 komentarzy' },
+        { status: 'Planowana', bg: '#E8ECE9', fg: '#3B443E', name: 'Nowy parking przy przychodni', pct: '10%', when: 'Start: [ROK]', comments: '41 komentarzy' },
+        { status: 'Zakończona', bg: '#D5EBDD', fg: '#11502F', name: 'Plac zabaw przy szkole', pct: '100%', when: 'Oddany: [DATA]', comments: '8 komentarzy' }
+      ],
+      talk: [
+        { ini: 'MK', who: 'Marta K.', where: 'Nowy parking', text: 'Parking tak, ale niech nie zabiera zieleni za blokiem.' },
+        { ini: 'PW', who: 'Piotr W.', where: 'Przebudowa ulicy', text: 'Czy ktoś wie, czy autobus będzie jeździł objazdem?' },
+        { ini: 'AS', who: 'Agnieszka S.', where: 'Plac zabaw', text: 'Super, że jest już otwarty. Brakuje tylko cienia latem.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
