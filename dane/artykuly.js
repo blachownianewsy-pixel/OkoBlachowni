@@ -45,15 +45,5 @@ window.ARTYKULY = [
     zrodla: [
       { nazwa: "gminablachownia.pl – Będzie boisko do koszykówki przy ul. Grabowej w Blachowni", url: "https://gminablachownia.pl/wiadomosci/bedzie-boisko-do-koszykowki-przy-ul-grabowej-w-blachowni/" }
     ]
-  },
-  {
-    id: "witamy",
-    tytul: "Witamy w Oku Blachowni",
-    kategoria: "Ogłoszenia",
-    data: "2026-12-05T13:00",
-    autor: "Redakcja",
-    lead: "Niezależne wiadomości z Blachowni, krótko i konkretnie. Piszemy o tym, co zmienia się na osiedlu i kogo to dotyczy. Masz temat? Kliknij „Wyślij informację”.",
-    zdjecia: [],
-    tresc: []
   }
 ];
