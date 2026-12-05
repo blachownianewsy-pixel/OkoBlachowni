@@ -82,6 +82,14 @@
   function stronaGlowna() {
     var kat = params.get('kategoria');
     if (kat && (U.wBudowie || []).indexOf(kat) !== -1) return wBudowie(kat);
+    if (!kat && !LISTA.length) {
+      document.title = U.nazwa;
+      document.body.innerHTML = naglowek() +
+        '<main class="kontener"><section class="budowa">' + BARIERKA +
+        '<h2>Pierwsze artykuły już wkrótce</h2><p>Oko Blachowni dopiero startuje. Wiesz, co się dzieje na osiedlu? Daj nam znać.</p>' +
+        '<button type="button" class="przycisk-pelny" data-zglos>Wyślij informację</button></section></main>' + stopka();
+      return;
+    }
     var lista = kat ? LISTA.filter(function (a) { return a.kategoria === kat; }) : LISTA;
     var html = naglowek(kat);
     if (!kat && lista.length) {

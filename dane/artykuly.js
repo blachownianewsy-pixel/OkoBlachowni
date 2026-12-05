@@ -18,20 +18,5 @@ window.USTAWIENIA = {
 };
 
 window.ARTYKULY = [
-  {
-    id: "witamy",
-    tytul: "Witamy w Oku Blachowni",
-    kategoria: "Ogłoszenia",
-    data: "2026-12-05T13:00",
-    autor: "Redakcja",
-    wyrozniony: true,
-    lead: "Startuje lokalny serwis z wiadomościami z naszego osiedla. Będziemy pisać o tym, co się dzieje: o inwestycjach i ogłoszeniach z okolicy.",
-    zdjecia: [],
-    tresc: [
-      "Oko Blachowni to strona tworzona przez mieszkańców dla mieszkańców. Chcemy, żeby w jednym miejscu było widać, co się zmienia na osiedlu i kogo to dotyczy.",
-      "Piszemy krótko i konkretnie. Przy każdej inwestycji podajemy termin, koszt i to, gdzie można zgłaszać uwagi.",
-      { naglowek: "Masz temat?" },
-      "Napisz do nas i wyślij zdjęcie. Sprawdzimy i opiszemy."
-    ]
-  }
+  /* Tu pojawią się artykuły. Wzór: JAK-EDYTOWAC.md */
 ];
