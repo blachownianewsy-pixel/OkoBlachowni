@@ -40,7 +40,8 @@ window.ARTYKULY = [
       "W komentarzach pod informacją o inwestycji pytania same się nasuwają: czy ktoś decydujący o projekcie grał kiedyś w kosza na kostce? Mieszkańcy piszą o stawach i kręgosłupie, proponują asfalt albo tartan. Zwolennicy kostki mówią, że jest tania i łatwo odśnieżyć. Tylko że boisko nie jest od odśnieżania, tylko od gry.",
       { cytat: "Lepiej zrobić boisko raz, a porządnie, niż za kilka lat płacić za przeróbkę." },
       { naglowek: "Co dalej" },
-      "Prace już ruszyły: teren jest wykopany, a na miejscu leży podbudowa z kruszywa. Samej nawierzchni jeszcze nie ma, więc wciąż jest czas, żeby ją zmienić. Apelujemy do gminy: niech to będzie asfalt albo nawierzchnia sportowa. Jeśli masz zdanie w tej sprawie, napisz do nas przez „Wyślij informację”."
+      "Prace już ruszyły: teren jest wykopany, a na miejscu leży podbudowa z kruszywa. Samej nawierzchni jeszcze nie ma, więc wciąż jest czas, żeby ją zmienić. Apelujemy do gminy: niech to będzie asfalt albo nawierzchnia sportowa.",
+      "Jeśli masz zdanie w tej sprawie, napisz do nas przez „Wyślij informację”."
     ],
     zrodla: [
       { nazwa: "gminablachownia.pl – Będzie boisko do koszykówki przy ul. Grabowej w Blachowni", url: "https://gminablachownia.pl/wiadomosci/bedzie-boisko-do-koszykowki-przy-ul-grabowej-w-blachowni/" }

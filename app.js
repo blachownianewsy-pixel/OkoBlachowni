@@ -161,7 +161,7 @@
       var duze = document.getElementById('duze'), podpis = document.getElementById('podpis');
       var pokaz = function (i) {
         duze.src = z[i].plik; duze.alt = z[i].podpis || a.tytul;
-        podpis.textContent = (z.length > 1 ? 'Zdjęcie ' + (i + 1) + ' z ' + z.length + '. ' : '') + (z[i].podpis || '') + (z[i].autor ? ' Fot. ' + z[i].autor : '');
+        podpis.textContent = (z.length > 1 ? 'Zdjęcie ' + (i + 1) + ' z ' + z.length + '. ' : '') + (z[i].podpis || '') + (z[i].autor ? ' Fot. ' + z[i].autor + '.' : '');
         document.querySelectorAll('.miniatury button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.i === i)); });
       };
       document.querySelectorAll('.miniatury button').forEach(function (b) { b.addEventListener('click', function () { pokaz(+b.dataset.i); }); });
