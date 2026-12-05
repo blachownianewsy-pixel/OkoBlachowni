@@ -21,6 +21,12 @@
     return dataPelna(d) + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   }
 
+  /* Dzisiejsza data w pasku u góry */
+  var DNI = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
+  [].forEach.call(document.querySelectorAll('[data-dzis]'), function (el) {
+    var d = new Date(); el.textContent = DNI[d.getDay()] + ', ' + d.getDate() + ' ' + MIESIACE_PELNE[d.getMonth()];
+  });
+
   /* Galeria zdjęć w artykule */
   function galeria() {
     var duze = document.getElementById('duze');

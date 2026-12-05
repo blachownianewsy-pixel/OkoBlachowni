@@ -25,7 +25,7 @@ window.ARTYKULY = [
     opinia: true,
     data: "2026-12-05T15:10",
     autor: "Krzysztof Newsman",
-    tlo: "zdjecia/kosz.webp",
+    tlo: "zdjecia/kosz-noc.webp",
     wyrozniony: true,
     lead: "Przy ul. Grabowej ma powstać boisko do koszykówki z wiatą, na kostce brukowej, z budżetu obywatelskiego. Dobrze, że będzie boisko. Źle, że na nawierzchni, na której nikt rozsądny w kosza nie gra.",
     zdjecia: [
