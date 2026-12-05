@@ -30,7 +30,7 @@
     przyciski.forEach(function (b) {
       b.addEventListener('click', function () {
         duze.srcset = b.dataset.srcset || ''; duze.src = b.dataset.src; duze.alt = b.dataset.alt;
-        podpis.textContent = b.dataset.podpis;
+        if (podpis) podpis.textContent = b.dataset.podpis;
         przyciski.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       });
     });
