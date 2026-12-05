@@ -66,6 +66,9 @@ img { display: block; max-width: 100%; }
 .artykul-glowa .lead { margin: 0; font-family: var(--szeryf); font-size: 21px; line-height: 1.45; color: #444; }
 .autor { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 0; border-top: 1px solid var(--linia); border-bottom: 1px solid var(--linia); font-size: 14px; }
 .autor span { color: var(--szary); }
+.data-art { padding: 12px 0; border-top: 1px solid var(--linia); border-bottom: 1px solid var(--linia); font-size: 14px; color: var(--szary); }
+.tresc .podpis-autora { margin-top: 4px; text-align: right; font-family: var(--bezszeryf); font-size: 16px; font-weight: 700; }
+.tresc .podpis-autora a:hover { text-decoration: underline; }
 .galeria { max-width: 720px; margin: 28px auto 0; padding: 0 24px; display: flex; flex-direction: column; gap: 10px; }
 .galeria .zdjecie { aspect-ratio: 3 / 2; }
 .miniatury { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -191,7 +194,7 @@ h1.sekcja-tytul { font-family: var(--bezszeryf); }
 .tlo-art img { width: 100%; height: auto; opacity: .32; }
 .z-tlem .artykul-glowa h1 { font-family: 'Jost', var(--bezszeryf); font-weight: 500; letter-spacing: -0.3px; }
 .z-tlem .artykul-glowa .lead { font-family: 'Jost', var(--bezszeryf); font-size: 19px; color: var(--tekst); }
-.z-tlem .artykul-glowa h1, .z-tlem .artykul-glowa .lead, .z-tlem .autor, .z-tlem .tresc p, .z-tlem .tresc h2, .z-tlem .tresc blockquote, .z-tlem .tresc li { text-shadow: 0 0 6px #fff, 0 0 3px #fff, 0 0 1px #fff; }
+.z-tlem .artykul-glowa h1, .z-tlem .artykul-glowa .lead, .z-tlem .data-art, .z-tlem .podpis-autora, .z-tlem .tresc p, .z-tlem .tresc h2, .z-tlem .tresc blockquote, .z-tlem .tresc li { text-shadow: 0 0 6px #fff, 0 0 3px #fff, 0 0 1px #fff; }
 .z-tlem .tresc > p:first-of-type::first-letter { float: left; font-size: 62px; line-height: .82; font-weight: 700; padding: 5px 8px 0 0; }
 .z-tlem .tresc h2 { font-family: 'Jost', var(--bezszeryf); font-weight: 500; }
 .z-tlem .tresc blockquote { border-left-color: #C8102E; }
