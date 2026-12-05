@@ -73,10 +73,10 @@ img { display: block; max-width: 100%; }
 .miniatury button[aria-pressed="true"] { border-color: var(--akcent); }
 .miniatury img { width: 100%; height: 100%; object-fit: cover; }
 .podpis { font-size: 13px; color: var(--szary); }
-.tresc { max-width: 720px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 22px; font-family: var(--szeryf); font-size: 19px; line-height: 1.65; }
+.tresc { max-width: 720px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-direction: column; gap: 14px; font-family: var(--szeryf); font-size: 18.5px; line-height: 1.58; }
 .tresc p { margin: 0; }
-.tresc h2 { margin: 8px 0 0; font-family: var(--bezszeryf); font-size: 22px; }
-.tresc blockquote { margin: 8px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--akcent); font-size: 24px; line-height: 1.4; font-style: italic; }
+.tresc h2 { margin: 10px 0 -4px; font-family: var(--bezszeryf); font-size: 22px; }
+.tresc blockquote { margin: 4px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--akcent); font-size: 24px; line-height: 1.4; font-style: italic; }
 .skrot { background: var(--tlo-ramki); padding: 18px 20px; font-family: var(--bezszeryf); font-size: 15px; line-height: 1.6; }
 .skrot dl { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; }
 .skrot dt { font-weight: 600; }
@@ -174,3 +174,23 @@ h1.sekcja-tytul { font-family: var(--bezszeryf); }
 .z-zdjecia input:focus-visible + .z-dodaj { outline: 3px solid var(--akcent); }
 .z-dodaj[hidden] { display: none; }
 .stopka a { text-decoration: underline; }
+
+/* O nas – redaktor */
+.redaktor { display: flex; gap: 18px; align-items: flex-start; background: var(--tlo-ramki); padding: 20px; }
+.redaktor-awatar { flex-shrink: 0; width: 72px; height: 72px; border-radius: 50%; background: var(--akcent); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--bezszeryf); font-weight: 700; font-size: 26px; }
+.redaktor p { margin: 0 0 10px; font-size: 17px; }
+.redaktor p:last-child { margin-bottom: 0; }
+.redaktor-imie span { font-family: var(--bezszeryf); font-size: 14px; color: var(--szary); }
+.tresc ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+
+/* Artykuł z rysunkiem w tle (pole „tlo” w artykuly.js) – rysunek stoi na środku ekranu i nie przewija się */
+.tlo-art { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+.tlo-art img { height: min(92vh, 1100px); width: auto; max-width: none; opacity: .32; }
+.z-tlem .artykul-glowa h1 { font-family: 'Jost', var(--bezszeryf); font-weight: 500; letter-spacing: -0.3px; }
+.z-tlem .artykul-glowa .lead { font-family: 'Jost', var(--bezszeryf); font-size: 19px; color: var(--tekst); }
+.z-tlem .artykul-glowa h1, .z-tlem .artykul-glowa .lead, .z-tlem .autor, .z-tlem .tresc p, .z-tlem .tresc h2, .z-tlem .tresc blockquote, .z-tlem .tresc li { text-shadow: 0 0 6px #fff, 0 0 3px #fff, 0 0 1px #fff; }
+.z-tlem .tresc > p:first-child::first-letter { float: left; font-size: 62px; line-height: .82; font-weight: 700; padding: 5px 8px 0 0; }
+.z-tlem .tresc h2 { font-family: 'Jost', var(--bezszeryf); font-weight: 500; }
+.z-tlem .tresc blockquote { border-left-color: #C8102E; }
+.z-tlem .winieta, .z-tlem .menu, .z-tlem .komentarze, .z-tlem .wiecej { background: transparent; }
+@media (max-width: 760px) { .tlo-art img { height: auto; width: 115vw; opacity: .25; } }
