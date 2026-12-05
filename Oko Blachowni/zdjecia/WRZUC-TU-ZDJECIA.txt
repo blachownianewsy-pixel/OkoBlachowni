@@ -1,3 +1,0 @@
-Wrzucaj tutaj zdjęcia do artykułów (najlepiej .jpg).
-Nazwy bez spacji i polskich liter, np. parking-1.jpg.
-Potem napisz Claude, do którego artykułu je dodać.
