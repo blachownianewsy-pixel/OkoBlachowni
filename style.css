@@ -136,5 +136,19 @@ img { display: block; max-width: 100%; }
 .zrodla a { text-decoration: underline; }
 
 /* Galeria w artykule: całe zdjęcie, także pionowe */
-.galeria .zdjecie { object-fit: contain; background: #1d1f22; }
-.galeria .zdjecie { aspect-ratio: 4 / 3; max-height: 78vh; }
+.galeria .zdjecie { aspect-ratio: auto; width: auto; max-width: 100%; height: min(78vh, 720px); object-fit: contain; background: none; margin: 0 auto; }
+.galeria .miniatury { justify-content: center; }
+
+/* Komentarze */
+.komentarze { max-width: 720px; margin: 0 auto; padding: 0 24px 48px; }
+.kom { padding: 16px 0; border-bottom: 1px solid #e5e5e5; }
+.kom-glowa { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+.kom-glowa span { color: var(--szary); font-size: 13px; }
+.kom p { margin: 6px 0 0; font-family: var(--szeryf); font-size: 17px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.kom-forma { position: relative; margin-top: 24px; background: var(--tlo-ramki); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.kom-forma h3 { margin: 0 0 4px; font-family: var(--szeryf); font-size: 21px; }
+.kom-forma label { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.kom-forma input, .kom-forma textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #bbb; background: #fff; resize: vertical; }
+.kom-forma input:focus, .kom-forma textarea:focus { outline: 3px solid var(--akcent); outline-offset: 0; border-color: var(--akcent); }
+.kom-zasady { margin: 2px 0 0; font-size: 13px; color: var(--szary); }
+.kom-forma .przycisk-pelny { align-self: flex-start; }

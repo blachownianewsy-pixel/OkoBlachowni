@@ -132,7 +132,7 @@
     }).join('');
     if (a.zrodla && a.zrodla.length) {
       tresc += '<div class="zrodla"><b>Źródła</b><ul>' + a.zrodla.map(function (z) {
-        return '<li><a href="' + esc(z.url) + '" target="_blank" rel="noopener">' + esc(z.nazwa) + '</a></li>';
+        return '<li>' + (z.url ? '<a href="' + esc(encodeURI(z.url)) + '" target="_blank" rel="noopener">' + esc(z.nazwa) + '</a>' : esc(z.nazwa)) + '</li>';
       }).join('') + '</ul></div>';
     }
     if (a.skrot) {
@@ -154,9 +154,19 @@
       '<h1>' + esc(a.tytul) + '</h1><p class="lead">' + esc(a.lead) + '</p>' +
       '<div class="autor"><div><b>' + esc(a.autor) + '</b><br><span>' + dataPelna(d) + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '</span></div></div></div>' +
       galeria + '<div class="tresc">' + tresc + '</div></article>' +
+      '<section class="komentarze" id="komentarze"><h2 class="sekcja-tytul">Komentarze</h2>' +
+      '<div class="kom-lista" aria-live="polite"><p class="pusto">Wczytywanie komentarzy…</p></div>' +
+      '<form class="kom-forma" novalidate><h3>Dodaj komentarz</h3>' +
+      '<label for="k-podpis">Podpis</label><input id="k-podpis" name="podpis" maxlength="40" autocomplete="nickname" placeholder="Imię lub pseudonim" required>' +
+      '<input name="www" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
+      '<label for="k-tresc">Komentarz</label><textarea id="k-tresc" name="tresc" rows="4" maxlength="2000" required></textarea>' +
+      '<p class="kom-zasady">Komentarze są publiczne. Nie podawaj danych osobowych. Wpisy obraźliwe i wulgarne usuwamy.</p>' +
+      '<p class="okno-komunikat kom-komunikat" role="status" aria-live="polite"></p>' +
+      '<button type="submit" class="przycisk-pelny">Dodaj komentarz</button></form></section>' +
       (inne.length ? '<section class="wiecej"><h2 class="sekcja-tytul">Czytaj także</h2>' + inne.map(wpis).join('') + '</section>' : '') +
       '</main>' + stopka();
 
+    komentarze(a.id);
     if (z.length) {
       var duze = document.getElementById('duze'), podpis = document.getElementById('podpis');
       var pokaz = function (i) {
@@ -167,6 +177,45 @@
       document.querySelectorAll('.miniatury button').forEach(function (b) { b.addEventListener('click', function () { pokaz(+b.dataset.i); }); });
       pokaz(0);
     }
+  }
+
+  /* Komentarze pod artykułem – zapisywane przez skrypt Google (zakładka „Komentarze” w arkuszu) */
+  function kiedyKom(s) {
+    var d = new Date(s);
+    if (isNaN(d)) return '';
+    var w = kiedy(s);
+    return /temu|chwilą|wczoraj/.test(w) ? w : dataPelna(d) + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function komentarze(id) {
+    var lista = document.querySelector('.kom-lista'), forma = document.querySelector('.kom-forma');
+    var kom = document.querySelector('.kom-komunikat'), przycisk = forma.querySelector('[type=submit]');
+    var dane = [];
+    function rysuj() {
+      lista.innerHTML = dane.length ? dane.map(function (k) {
+        return '<article class="kom"><div class="kom-glowa"><b>' + esc(k.podpis) + '</b><span>' + esc(kiedyKom(k.data)) + '</span></div><p>' + esc(k.tresc) + '</p></article>';
+      }).join('') : '<p class="pusto">Nie ma jeszcze komentarzy. Napisz pierwszy.</p>';
+    }
+    if (!U.formularzGoogle) { lista.innerHTML = '<p class="pusto">Komentarze są chwilowo niedostępne.</p>'; forma.hidden = true; return; }
+    fetch(U.formularzGoogle + '?komentarze=' + encodeURIComponent(id) + '&t=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (o) { dane = (o && o.komentarze) || []; rysuj(); })
+      .catch(function () { lista.innerHTML = '<p class="pusto">Nie udało się wczytać komentarzy. Odśwież stronę.</p>'; });
+    forma.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var podpis = forma.podpis.value.trim(), tresc = forma.tresc.value.trim();
+      if (!podpis || !tresc) { kom.textContent = 'Wpisz podpis i treść komentarza.'; kom.className = 'okno-komunikat kom-komunikat blad'; (podpis ? forma.tresc : forma.podpis).focus(); return; }
+      przycisk.disabled = true; kom.className = 'okno-komunikat kom-komunikat'; kom.textContent = 'Wysyłanie…';
+      fetch(U.formularzGoogle, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ typ: 'komentarz', artykul: id, podpis: podpis, tresc: tresc, www: forma.www.value }) })
+        .then(function (r) { return r.json(); })
+        .then(function (o) {
+          if (!o || !o.ok) throw 0;
+          dane.push(o.komentarz || { data: new Date().toISOString(), podpis: podpis, tresc: tresc });
+          rysuj(); forma.tresc.value = '';
+          kom.className = 'okno-komunikat kom-komunikat sukces'; kom.textContent = 'Dodano komentarz. Dziękujemy!';
+        })
+        .catch(function () { kom.className = 'okno-komunikat kom-komunikat blad'; kom.textContent = 'Nie udało się dodać komentarza. Spróbuj ponownie za chwilę.'; })
+        .then(function () { przycisk.disabled = false; });
+    });
   }
 
   /* Okno "Wyślij informację" – zgłoszenia zapisuje serwer (uruchom-strone.bat) do folderu Zgłoszenia */
